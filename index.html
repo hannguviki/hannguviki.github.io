@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ====== TIÊU ĐỀ & MÔ TẢ HIỆN TRÊN GOOGLE (sửa tại đây) ====== -->
-<title>Hán Ngữ Viki – Trung tâm tiếng Trung | Luyện thi HSK, giao tiếp, thiếu nhi</title>
-<meta name="description" content="Trung tâm tiếng Trung Hán Ngữ Viki – Vững nền tri thức, mở lối tương lai. Khóa học tiếng Trung thiếu nhi, giao tiếp, luyện thi HSK 1–6, lớp nhỏ, giáo viên tận tâm.">
+<title>Hán Ngữ Viki – Trung tâm tiếng Trung tại Tân Chí, Bắc Ninh | Lộ trình HSK 1–3</title>
+<meta name="description" content="Trung tâm tiếng Trung Hán Ngữ Viki tại Tân Chí, Bắc Ninh – Vững nền tri thức, mở lối tương lai. Lộ trình HSK 1 → HSK 3 theo giáo trình New HSK chuẩn 3.0, lớp 12–15 học viên, dành cho học sinh từ lớp 8, sinh viên và người đi làm.">
 <meta property="og:title" content="Hán Ngữ Viki – Trung tâm tiếng Trung">
-<meta property="og:description" content="Vững nền tri thức – Mở lối tương lai. Khóa học tiếng Trung cho mọi lứa tuổi.">
+<meta property="og:description" content="Vững nền tri thức – Mở lối tương lai. Lộ trình tiếng Trung HSK 1 → HSK 3 tại Tân Chí, Bắc Ninh.">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,35 +160,54 @@
   .feature p{font-size:.9rem;color:var(--muted);line-height:1.5}
 
   /* ================= KHÓA HỌC ================= */
-  .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px 0 36px}
-  .tab{padding:10px 20px;border-radius:999px;border:1.5px solid var(--green-200);background:rgba(255,255,255,.7);cursor:pointer;font:600 .92rem "Be Vietnam Pro";color:var(--green-800);transition:.2s}
-  .tab.active,.tab:hover{background:var(--green-700);border-color:var(--green-700);color:#fff}
-  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .audience{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 40px}
+  .audience span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--green-800)}
+  .audience b{color:var(--green-900)}
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;align-items:start}
   .course{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    display:flex;flex-direction:column;transition:.3s;backdrop-filter:blur(6px);
+    background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    display:flex;flex-direction:column;transition:.3s;backdrop-filter:blur(6px);position:relative;
   }
   .course:hover{transform:translateY(-6px);box-shadow:var(--shadow);background:#fff}
-  .course.hide{display:none}
-  .course-top{height:120px;position:relative;display:flex;align-items:flex-end;padding:18px;color:#fff;overflow:hidden}
-  .course-top .big{position:absolute;right:12px;top:-14px;font:600 6rem "Noto Serif SC";opacity:.18;line-height:1}
-  .course-top .lvl{position:relative;background:rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;backdrop-filter:blur(4px)}
+  .course-top{padding:22px 24px 20px;position:relative;color:#fff;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+  .course-top .big{position:absolute;right:14px;top:-8px;font:600 7rem "Noto Serif SC";opacity:.16;line-height:1}
+  .course-top .lvl{align-self:flex-start;position:relative;background:rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(4px);margin-bottom:10px}
+  .course-top h3{position:relative;font-family:"Playfair Display",serif;font-size:1.75rem;line-height:1.15}
+  .course-top h3 small{display:block;font-family:"Be Vietnam Pro";font-size:.95rem;font-weight:500;opacity:.92;margin-top:4px}
   .c1{background:linear-gradient(135deg,#17a07b,#0e7259)}
-  .c2{background:linear-gradient(135deg,#e2b04f,#c8902a)}
+  .c2{background:linear-gradient(135deg,#e2b04f,#b9801f)}
   .c3{background:linear-gradient(135deg,#0e7259,#0a4537)}
-  .c4{background:linear-gradient(135deg,#d0573f,#a8382a)}
-  .c5{background:linear-gradient(135deg,#3aa58a,#1b7e8a)}
-  .c6{background:linear-gradient(135deg,#8a6a2e,#5c4a1f)}
-  .course-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-  .course h3{font-size:1.18rem;color:var(--green-900);margin-bottom:6px}
-  .course p{font-size:.92rem;color:var(--muted);margin-bottom:14px}
-  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--green-800);margin-bottom:18px}
-  .meta span{display:inline-flex;align-items:center;gap:6px}
-  .course-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:16px}
-  .price{font-weight:800;color:var(--red);font-size:1.05rem}
-  .price small{font-weight:500;color:var(--muted);font-size:.78rem}
-  .link-arrow{font-weight:600;color:var(--green-700);font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
-  .link-arrow:hover{color:var(--gold)}
+  .course-body{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1}
+  .course-body>p{font-size:.93rem;color:var(--muted);margin-bottom:16px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+  .fact b{display:block;font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .fact span{font-size:.9rem;font-weight:700;color:var(--green-900)}
+  .fact.wide{grid-column:span 2}
+  .io{margin-bottom:14px}
+  .io h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:6px}
+  .io p{font-size:.9rem;color:var(--ink)}
+  .io ul{list-style:none;display:grid;gap:6px}
+  .io li{font-size:.9rem;padding-left:24px;position:relative;line-height:1.45}
+  .io li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#e3f6ec;color:var(--green-700);font-size:.7rem;font-weight:800;display:grid;place-items:center}
+  details.route{border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+  details.route summary{cursor:pointer;font-weight:600;color:var(--green-700);font-size:.92rem;list-style:none;display:flex;align-items:center;justify-content:space-between}
+  details.route summary::-webkit-details-marker{display:none}
+  details.route summary::after{content:"＋";font-weight:700;color:var(--gold)}
+  details.route[open] summary::after{content:"－"}
+  .stages{list-style:none;margin-top:12px;position:relative}
+  .stages::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--green-200)}
+  .stages li{position:relative;padding:0 0 12px 24px;font-size:.87rem;color:var(--muted);line-height:1.45}
+  .stages li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--green-500)}
+  .stages li:last-child::before{border-color:var(--gold);background:var(--gold-2)}
+  .stages b{display:block;color:var(--green-900);font-size:.88rem}
+  .stages em{font-style:normal;color:var(--gold);font-weight:600;font-size:.78rem;margin-left:6px}
+  .course-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .price{font-weight:800;color:var(--red);font-size:1.02rem}
+  .price small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+  .course-foot .btn{padding:11px 18px;font-size:.9rem}
+  .total{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;background:linear-gradient(135deg,var(--gold-soft),#fff8ea);border:1px solid #f0dcb0;border-radius:20px;padding:18px 24px;color:var(--green-900);font-weight:500;text-align:center}
+  .total b{color:var(--red);font-size:1.05rem}
 
   /* ================= LỘ TRÌNH ================= */
   .roadmap{background:linear-gradient(180deg,transparent,rgba(230,243,236,.75),transparent)}
@@ -227,14 +246,22 @@
   .lightbox button{position:absolute;top:18px;right:22px;background:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
 
   /* ================= GIÁO VIÊN ================= */
-  .teachers{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
-  .teacher{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 20px;text-align:center;transition:.3s}
+  .online-note{display:flex;justify-content:center;margin:22px 0 0}
+  .online-note span{display:inline-flex;align-items:center;gap:10px;background:#eef6ff;border:1px solid #cfe3fb;color:#1b4f8a;padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:500}
+  .teachers{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:36px}
+  .teacher{flex:0 1 calc((100% - 48px)/3);min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
   .teacher:hover{transform:translateY(-5px);box-shadow:var(--shadow);background:#fff}
-  .teacher .avatar{aspect-ratio:1;border-radius:16px;overflow:hidden;margin-bottom:14px}
-  .teacher .avatar img{width:100%;height:100%;object-fit:cover}
-  .teacher h4{color:var(--green-900)}
-  .teacher .role{font-size:.85rem;color:var(--gold);font-weight:600}
-  .teacher p{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .teacher .avatar{position:relative;height:320px;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+  .teacher .avatar img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+  .tag-online{position:absolute;top:14px;left:14px;z-index:2;background:#1b6fd1;color:#fff;font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(27,111,209,.7);letter-spacing:.02em}
+  .t-body h4{color:var(--green-900);font-size:1.25rem;margin-bottom:10px}
+  .t-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .chip{font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold-soft);color:#8a5d12;border:1px solid #f0dcb0}
+  .chip.g{background:#e3f6ec;color:var(--green-800);border-color:var(--green-200)}
+  .t-body ul{list-style:none;display:grid;gap:8px}
+  .t-body li{font-size:.88rem;color:var(--ink);line-height:1.45;padding-left:20px;position:relative}
+  .t-body li::before{content:"✦";position:absolute;left:0;top:0;color:var(--gold);font-size:.8rem}
 
   /* ================= CẢM NHẬN ================= */
   .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
@@ -308,8 +335,9 @@
     .nav .btn{display:none}
     .hero-grid,.about-grid,.contact-wrap{grid-template-columns:1fr}
     .hero-visual{max-width:440px;margin:10px auto 0}
-    .courses,.reviews{grid-template-columns:1fr 1fr}
-    .teachers{grid-template-columns:1fr 1fr}
+    .ladder{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+    .reviews{grid-template-columns:1fr 1fr}
+    .teacher{flex-basis:calc((100% - 24px)/2)}
     .steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps::before{display:none}
     .stats-grid{grid-template-columns:1fr 1fr;row-gap:24px}
     .stat:nth-child(2){border-right:0}
@@ -319,11 +347,12 @@
   }
   @media (max-width:620px){
     section{padding:70px 0}
-    .courses,.reviews,.features,.row{grid-template-columns:1fr}
+    .reviews,.features,.row{grid-template-columns:1fr}
     .brand-text span{display:none}
     .brand img{height:44px}
     .contact-info,form{padding:30px 22px}
     .foot{grid-template-columns:1fr}
+    .teacher{flex-basis:100%;min-width:0}
     .hz1{left:-6px}.hz2{right:-6px}
   }
 </style>
@@ -468,8 +497,8 @@
         <a href="#khoa-hoc" class="btn btn-ghost">Xem khóa học</a>
       </div>
       <div class="hero-badges">
-        <span class="badge"><i>✓</i> Lớp nhỏ 6–12 học viên</span>
-        <span class="badge"><i>✓</i> Cam kết đầu ra HSK</span>
+        <span class="badge"><i>✓</i> Lớp 12–15 học viên</span>
+        <span class="badge"><i>✓</i> Giáo trình New HSK chuẩn 3.0</span>
         <span class="badge"><i>✓</i> Kiểm tra trình độ miễn phí</span>
       </div>
     </div>
@@ -482,14 +511,14 @@
   </div>
 </section>
 
-<!-- ================= SỐ LIỆU (sửa con số cho đúng thực tế) ================= -->
+<!-- ================= SỐ LIỆU ================= -->
 <div class="stats">
   <div class="container">
     <div class="stats-grid reveal">
-      <div class="stat"><b>500+</b><span>Học viên đã theo học</span></div>
-      <div class="stat"><b>95%</b><span>Học viên đỗ HSK</span></div>
-      <div class="stat"><b>10+</b><span>Giáo viên & trợ giảng</span></div>
-      <div class="stat"><b>5★</b><span>Đánh giá từ phụ huynh</span></div>
+      <div class="stat"><b>3</b><span>Cấp độ HSK 1 → 3</span></div>
+      <div class="stat"><b>98</b><span>Buổi học trọn lộ trình</span></div>
+      <div class="stat"><b>1.100</b><span>Từ vựng đầu ra HSK 3</span></div>
+      <div class="stat"><b>12–15</b><span>Học viên mỗi lớp</span></div>
     </div>
   </div>
 </div>
@@ -509,81 +538,144 @@
         <div class="feature"><div class="ic">📚</div><h4>Giáo trình chuẩn</h4><p>Bám sát chuẩn HSK mới, kết hợp tài liệu riêng của trung tâm.</p></div>
         <div class="feature"><div class="ic">👩‍🏫</div><h4>Giáo viên tận tâm</h4><p>Theo sát từng học viên, sửa phát âm và bài tập mỗi buổi.</p></div>
         <div class="feature"><div class="ic">🎯</div><h4>Lộ trình cá nhân</h4><p>Kiểm tra đầu vào, xếp lớp đúng trình độ, báo cáo tiến độ.</p></div>
-        <div class="feature"><div class="ic">🏮</div><h4>Học mà vui</h4><p>Trò chơi, bài hát, văn hóa Trung Hoa trong từng buổi học.</p></div>
+        <div class="feature"><div class="ic">🏮</div><h4>Học đi đôi với văn hóa</h4><p>Lồng ghép văn hóa Trung Hoa và luyện khẩu ngữ theo chủ đề.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= KHÓA HỌC (sửa tên, mô tả, học phí) ================= -->
+<!-- ================= KHÓA HỌC (sửa học phí khi cần) ================= -->
 <section id="khoa-hoc">
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow">Chương trình đào tạo</span>
-      <h2 class="title">Khóa học dành cho mọi lứa tuổi</h2>
-      <p class="lead">Chọn khóa học phù hợp với mục tiêu của bạn hoặc của con. Chưa biết chọn? Hãy để chúng tôi kiểm tra trình độ miễn phí.</p>
+      <h2 class="title">Lộ trình HSK 1 → HSK 3</h2>
+      <p class="lead">Ba cấp độ nối tiếp nhau theo giáo trình New HSK chuẩn 3.0. Mỗi khóa có kiểm tra giữa khóa và cuối khóa để học viên biết rõ mình đang ở đâu.</p>
     </div>
-    <div class="tabs reveal">
-      <button class="tab active" data-f="all">Tất cả</button>
-      <button class="tab" data-f="kid">Thiếu nhi</button>
-      <button class="tab" data-f="talk">Giao tiếp</button>
-      <button class="tab" data-f="hsk">Luyện thi HSK</button>
+    <div class="audience reveal">
+      <span>🎓 <b>Đối tượng:</b> học sinh từ lớp 8 (13 tuổi) trở lên, sinh viên, người đi làm</span>
+      <span>👥 <b>Sĩ số:</b> 12–15 học viên/lớp</span>
     </div>
-    <div class="courses">
-      <article class="course reveal" data-c="kid">
-        <div class="course-top c1"><span class="big">童</span><span class="lvl">6 – 11 tuổi</span></div>
+    <div class="ladder">
+      <article class="course reveal">
+        <div class="course-top c1"><span class="big">一</span><span class="lvl">Sơ cấp 1</span><h3>HSK 1<small>Nền móng vững chắc</small></h3></div>
         <div class="course-body">
-          <h3>Tiếng Trung Thiếu Nhi</h3>
-          <p>Làm quen pinyin, chữ Hán qua tranh ảnh, bài hát và trò chơi. Bé yêu tiếng Trung một cách tự nhiên.</p>
-          <div class="meta"><span>🗓 3 tháng</span><span>⏰ 2 buổi/tuần</span><span>👥 8–10 bé</span></div>
-          <div class="course-foot"><span class="price">Liên hệ <small>/ khóa</small></span><a href="#lien-he" class="link-arrow">Đăng ký →</a></div>
+          <p>Bắt đầu từ con số 0: phát âm chuẩn, viết chữ Hán đúng nét và giao tiếp được trong những tình huống quen thuộc hằng ngày.</p>
+          <div class="facts">
+            <div class="fact"><b>Số buổi</b><span>30 buổi</span></div>
+            <div class="fact"><b>Thời gian</b><span>~10 tuần</span></div>
+            <div class="fact"><b>Mỗi buổi</b><span>1 giờ 45 phút</span></div>
+            <div class="fact"><b>Lịch học</b><span>3 buổi/tuần</span></div>
+            <div class="fact wide"><b>Giáo trình</b><span>New HSK 1 (新HSK教程1)</span></div>
+          </div>
+          <div class="io"><h4>Đầu vào</h4><p>Chưa biết tiếng Trung — học từ đầu.</p></div>
+          <div class="io"><h4>Đầu ra</h4>
+            <ul>
+                <li>Nghe hiểu và sử dụng khoảng <b>300 từ vựng</b></li>
+                <li>Phát âm chuẩn pinyin, thanh điệu</li>
+                <li>Viết được chữ Hán cơ bản, đúng thứ tự nét</li>
+                <li>Giao tiếp các tình huống đời thường</li>
+                <li>Đủ năng lực thi đạt <b>HSK 1</b></li>
+            </ul>
+          </div>
+          <details class="route">
+            <summary>Xem lộ trình 30 buổi</summary>
+            <ul class="stages">
+                <li><b>Nền tảng<em>Buổi 1–3</em></b>Ngữ âm: thanh mẫu, vận mẫu, thanh điệu, nhập môn chữ Hán</li>
+                <li><b>Chặng 1<em>Buổi 4–10</em></b>Bài 1–10, xen buổi ôn khẩu ngữ và kiểm tra giữa khóa</li>
+                <li><b>Chặng 2<em>Buổi 11–20</em></b>Bài 11–20, xen buổi ôn khẩu ngữ</li>
+                <li><b>Chặng 3<em>Buổi 21–29</em></b>Bài 21–29, ôn tập tổng hợp và luyện khẩu ngữ</li>
+                <li><b>Về đích<em>Buổi 30</em></b>Kiểm tra cuối khóa</li>
+            </ul>
+          </details>
+          <div class="course-foot">
+            <span class="price">Học phí: Liên hệ<small>Tư vấn & kiểm tra trình độ miễn phí</small></span>
+            <a href="#lien-he" class="btn btn-gold" data-course="HSK 1">Đăng ký</a>
+          </div>
         </div>
       </article>
-      <article class="course reveal" data-c="kid">
-        <div class="course-top c5"><span class="big">少</span><span class="lvl">12 – 16 tuổi</span></div>
+      <article class="course reveal">
+        <div class="course-top c2"><span class="big">二</span><span class="lvl">Sơ cấp 2</span><h3>HSK 2<small>Mở rộng giao tiếp</small></h3></div>
         <div class="course-body">
-          <h3>Tiếng Trung Thiếu Niên (YCT)</h3>
-          <p>Xây nền tảng vững chắc cho học sinh, chuẩn bị thi YCT và chuyển tiếp lên HSK.</p>
-          <div class="meta"><span>🗓 4 tháng</span><span>⏰ 2–3 buổi/tuần</span><span>👥 8–12 HV</span></div>
-          <div class="course-foot"><span class="price">Liên hệ <small>/ khóa</small></span><a href="#lien-he" class="link-arrow">Đăng ký →</a></div>
+          <p>Mở rộng vốn từ và ngữ pháp, tự tin diễn đạt trong nhiều ngữ cảnh hơn: đi lại, mua sắm, thăm hỏi, sức khỏe, thời tiết…</p>
+          <div class="facts">
+            <div class="fact"><b>Số buổi</b><span>28 buổi</span></div>
+            <div class="fact"><b>Thời gian</b><span>~9–10 tuần</span></div>
+            <div class="fact"><b>Mỗi buổi</b><span>1 giờ 45 phút</span></div>
+            <div class="fact"><b>Lịch học</b><span>3 buổi/tuần</span></div>
+            <div class="fact wide"><b>Giáo trình</b><span>New HSK 2 (新HSK教程2) – hệ HSK 3.0</span></div>
+          </div>
+          <div class="io"><h4>Đầu vào</h4><p>Đã học xong HSK 1: nắm khoảng 300 từ, đọc – viết được chữ Hán cơ bản.</p></div>
+          <div class="io"><h4>Đầu ra</h4>
+            <ul>
+                <li>Nắm thêm <b>214 từ vựng</b> HSK 2</li>
+                <li>Thành thạo bổ ngữ kết quả, xu hướng, trạng thái, thời lượng</li>
+                <li>Sử dụng tám kiểu câu so sánh</li>
+                <li>Biểu đạt và giao tiếp trong nhiều ngữ cảnh hơn</li>
+                <li>Đủ năng lực thi đạt <b>HSK 2</b></li>
+            </ul>
+          </div>
+          <details class="route">
+            <summary>Xem lộ trình 28 buổi</summary>
+            <ul class="stages">
+                <li><b>Chặng 1<em>Buổi 1–14</em></b>Bài 1–8: mời khách, đi lại, việc nhà, màu sắc, thăm nhà, sinh nhật, thể thao, so sánh</li>
+                <li><b>Ôn tập & kiểm tra giữa khóa<em>Buổi 15</em></b>Ôn toàn bộ bài 1–8</li>
+                <li><b>Chặng 2<em>Buổi 16–26</em></b>Bài 9–15: khoảng cách, thi cử, sức khỏe, thời tiết, lớp học, năm mới, sân bay</li>
+                <li><b>Ôn tập<em>Buổi 27</em></b>Ôn bài 9–15, luyện khẩu ngữ theo chủ đề</li>
+                <li><b>Về đích<em>Buổi 28</em></b>Kiểm tra đầu ra 4 kỹ năng theo dạng đề HSK 2</li>
+            </ul>
+          </details>
+          <div class="course-foot">
+            <span class="price">Học phí: Liên hệ<small>Tư vấn & kiểm tra trình độ miễn phí</small></span>
+            <a href="#lien-he" class="btn btn-gold" data-course="HSK 2">Đăng ký</a>
+          </div>
         </div>
       </article>
-      <article class="course reveal" data-c="talk">
-        <div class="course-top c2"><span class="big">说</span><span class="lvl">Người mới bắt đầu</span></div>
+      <article class="course reveal">
+        <div class="course-top c3"><span class="big">三</span><span class="lvl">Sơ cấp 3</span><h3>HSK 3<small>Tự tin sử dụng</small></h3></div>
         <div class="course-body">
-          <h3>Giao Tiếp Cơ Bản</h3>
-          <p>Phát âm chuẩn, phản xạ nói các tình huống hằng ngày: chào hỏi, mua sắm, du lịch, hỏi đường.</p>
-          <div class="meta"><span>🗓 3 tháng</span><span>⏰ 3 buổi/tuần</span><span>👥 6–10 HV</span></div>
-          <div class="course-foot"><span class="price">Liên hệ <small>/ khóa</small></span><a href="#lien-he" class="link-arrow">Đăng ký →</a></div>
+          <p>Dùng tiếng Trung trong hầu hết tình huống của đời sống: học tập, công việc, du lịch, nhà hàng, văn hóa… Khóa học có 5 mốc đánh giá, hoàn thành đạt yêu cầu được cấp giấy chứng nhận.</p>
+          <div class="facts">
+            <div class="fact"><b>Số buổi</b><span>40 buổi</span></div>
+            <div class="fact"><b>Thời gian</b><span>~3,5 tháng</span></div>
+            <div class="fact"><b>Mỗi buổi</b><span>1 giờ 45 phút</span></div>
+            <div class="fact"><b>Lịch học</b><span>3 buổi/tuần</span></div>
+            <div class="fact wide"><b>Giáo trình</b><span>New HSK 3 (新HSK教程3) – hệ 3.0, kèm sách bài tập và vở tập viết</span></div>
+          </div>
+          <div class="io"><h4>Đầu vào</h4><p>Đã hoàn thành HSK 2: nắm khoảng 500 từ, đọc được khoảng 85% chữ Hán không cần pinyin.</p></div>
+          <div class="io"><h4>Đầu ra</h4>
+            <ul>
+                <li>Lũy kế khoảng <b>1.100 từ vựng</b> (thêm ~600 từ mới), viết tay được toàn bộ từ mới</li>
+                <li><b>Nghe:</b> hiểu hội thoại 4–6 lượt và đoạn độc thoại khoảng 100 chữ</li>
+                <li><b>Nói:</b> nói liền 8–10 câu về chủ đề quen thuộc; xử lý tình huống mua sắm, hỏi đường, khám bệnh, xin nghỉ phép</li>
+                <li><b>Đọc:</b> hiểu đoạn văn 150–200 chữ không phiên âm</li>
+                <li><b>Viết:</b> đoạn 80–100 chữ Hán; dịch hai chiều câu phức</li>
+                <li>Đủ năng lực thi <b>HSK 3</b> (hệ 3.0) – mục tiêu từ <b>240/300</b> trở lên</li>
+            </ul>
+          </div>
+          <details class="route">
+            <summary>Xem lộ trình 40 buổi</summary>
+            <ul class="stages">
+                <li><b>Chặng 1<em>Buổi 1–12</em></b>Bài 1–6: đón người ở sân bay, gọi món và đãi khách, nhà ở, kỳ nghỉ và khách sạn, sở thích, tàu xe và đi lại</li>
+                <li><b>Ôn tập 1<em>Buổi 13</em></b>Hệ thống 150 từ và 12 điểm ngữ pháp, luyện dịch hai chiều, kiểm tra chặng</li>
+                <li><b>Chặng 2<em>Buổi 14–25</em></b>Bài 7–12: mua sắm và so sánh, sức khỏe và bệnh viện, thể thao, học tập, công việc và cuộc họp, thời tiết</li>
+                <li><b>Ôn tập 2 – Giữa khóa<em>Buổi 26</em></b>Trọng tâm câu chữ 把 và bổ ngữ khả năng, kiểm tra giữa khóa</li>
+                <li><b>Chặng 3<em>Buổi 27–38</em></b>Bài 13–18: hàng xóm và văn hóa vùng miền, câu bị động, quê hương, động vật, thái độ học tập, Tết và nghi lễ</li>
+                <li><b>Tổng ôn<em>Buổi 39</em></b>Tổng ôn 18 bài, luyện đề theo đúng cấu trúc đề đầu ra, nhận danh sách lỗi cá nhân</li>
+                <li><b>Về đích<em>Buổi 40</em></b>Kiểm tra 4 kỹ năng (90 phút), chữa đề và tư vấn hướng học tiếp</li>
+            </ul>
+          </details>
+          <div class="course-foot">
+            <span class="price">Học phí: Liên hệ<small>Tư vấn & kiểm tra trình độ miễn phí</small></span>
+            <a href="#lien-he" class="btn btn-gold" data-course="HSK 3">Đăng ký</a>
+          </div>
         </div>
       </article>
-      <article class="course reveal" data-c="talk">
-        <div class="course-top c6"><span class="big">商</span><span class="lvl">Người đi làm</span></div>
-        <div class="course-body">
-          <h3>Tiếng Trung Công Sở</h3>
-          <p>Giao tiếp văn phòng, đàm phán, email, làm việc với đối tác Trung Quốc, Đài Loan.</p>
-          <div class="meta"><span>🗓 3 tháng</span><span>⏰ Tối/cuối tuần</span><span>👥 6–8 HV</span></div>
-          <div class="course-foot"><span class="price">Liên hệ <small>/ khóa</small></span><a href="#lien-he" class="link-arrow">Đăng ký →</a></div>
-        </div>
-      </article>
-      <article class="course reveal" data-c="hsk">
-        <div class="course-top c3"><span class="big">初</span><span class="lvl">HSK 1 – 3</span></div>
-        <div class="course-body">
-          <h3>Luyện Thi HSK Sơ – Trung Cấp</h3>
-          <p>Nắm chắc từ vựng, ngữ pháp, kỹ năng nghe – đọc – viết theo cấu trúc đề thi HSK.</p>
-          <div class="meta"><span>🗓 4–6 tháng</span><span>⏰ 3 buổi/tuần</span><span>📝 Thi thử định kỳ</span></div>
-          <div class="course-foot"><span class="price">Liên hệ <small>/ khóa</small></span><a href="#lien-he" class="link-arrow">Đăng ký →</a></div>
-        </div>
-      </article>
-      <article class="course reveal" data-c="hsk">
-        <div class="course-top c4"><span class="big">高</span><span class="lvl">HSK 4 – 6 & HSKK</span></div>
-        <div class="course-body">
-          <h3>Luyện Thi HSK Cao Cấp</h3>
-          <p>Chinh phục HSK 4–6 và HSKK, chuẩn bị hồ sơ du học, học bổng và cơ hội việc làm.</p>
-          <div class="meta"><span>🗓 6 tháng</span><span>⏰ 3 buổi/tuần</span><span>🎓 Cam kết đầu ra</span></div>
-          <div class="course-foot"><span class="price">Liên hệ <small>/ khóa</small></span><a href="#lien-he" class="link-arrow">Đăng ký →</a></div>
-        </div>
-      </article>
+    </div>
+    <div class="total reveal">
+      <span>Trọn lộ trình HSK 1 → 3: <b>98 buổi</b></span>
+      <span>Khoảng <b>8 tháng</b> với lịch 3 buổi/tuần</span>
+      <span>Đầu ra: <b>~1.100 từ vựng</b>, đủ năng lực thi HSK 3</span>
     </div>
   </div>
 </section>
@@ -614,7 +706,7 @@
     </div>
     <div class="gallery reveal">
       <figure class="g-item ph" data-label="images/lop-hoc-1.jpg"><img src="images/lop-hoc-1.jpg" alt="Lớp học tiếng Trung"><figcaption>Giờ học giao tiếp</figcaption></figure>
-      <figure class="g-item ph" data-label="images/lop-hoc-2.jpg"><img src="images/lop-hoc-2.jpg" alt="Lớp thiếu nhi"><figcaption>Lớp thiếu nhi</figcaption></figure>
+      <figure class="g-item ph" data-label="images/lop-hoc-2.jpg"><img src="images/lop-hoc-2.jpg" alt="Luyện phát âm"><figcaption>Luyện phát âm</figcaption></figure>
       <figure class="g-item ph" data-label="images/lop-hoc-3.jpg"><img src="images/lop-hoc-3.jpg" alt="Luyện viết chữ Hán"><figcaption>Luyện viết chữ Hán</figcaption></figure>
       <figure class="g-item ph" data-label="images/lop-hoc-4.jpg"><img src="images/lop-hoc-4.jpg" alt="Hoạt động văn hóa"><figcaption>Hoạt động văn hóa</figcaption></figure>
       <figure class="g-item ph" data-label="images/lop-hoc-5.jpg"><img src="images/lop-hoc-5.jpg" alt="Học viên đỗ HSK"><figcaption>Vinh danh học viên đỗ HSK</figcaption></figure>
@@ -623,24 +715,90 @@
   </div>
 </section>
 
-<!-- ================= GIÁO VIÊN (sửa tên, giới thiệu, ảnh) ================= -->
+<!-- ================= GIÁO VIÊN ================= -->
 <section id="giao-vien">
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow">Đội ngũ</span>
-      <h2 class="title">Giáo viên tận tâm</h2>
-      <p class="lead">Giàu kinh nghiệm, phát âm chuẩn và luôn đặt sự tiến bộ của học viên lên hàng đầu.</p>
+      <h2 class="title">Giáo viên lớp online</h2>
+      <p class="lead">Thạc sĩ, cử nhân chuyên ngành tiếng Trung, nhiều thầy cô từng học tập tại Trung Quốc và đạt HSK 6 – HSKK Cao cấp.</p>
     </div>
+    <div class="online-note reveal"><span>💻 Các giáo viên dưới đây phụ trách <b>lớp học online</b> của Hán Ngữ Viki</span></div>
     <div class="teachers">
-      <div class="teacher reveal"><div class="avatar ph" data-label="images/gv-1.jpg"><img src="images/gv-1.jpg" alt="Giáo viên"></div><h4>Cô Nguyễn Thị A</h4><div class="role">Giám đốc chuyên môn</div><p>Thạc sĩ Hán ngữ, HSK 6, 8 năm kinh nghiệm.</p></div>
-      <div class="teacher reveal"><div class="avatar ph" data-label="images/gv-2.jpg"><img src="images/gv-2.jpg" alt="Giáo viên"></div><h4>Thầy Trần Văn B</h4><div class="role">Giáo viên HSK</div><p>Cử nhân Ngôn ngữ Trung, HSK 6.</p></div>
-      <div class="teacher reveal"><div class="avatar ph" data-label="images/gv-3.jpg"><img src="images/gv-3.jpg" alt="Giáo viên"></div><h4>Cô Lê Thị C</h4><div class="role">Giáo viên thiếu nhi</div><p>Chuyên phương pháp dạy trẻ qua trò chơi.</p></div>
-      <div class="teacher reveal"><div class="avatar ph" data-label="images/gv-4.jpg"><img src="images/gv-4.jpg" alt="Giáo viên"></div><h4>Cô Phạm Thị D</h4><div class="role">Giáo viên giao tiếp</div><p>Từng du học tại Thượng Hải, HSK 5.</p></div>
+      <article class="teacher reveal">
+        <div class="avatar ph" data-label="images/gv-bui-thi-ngo.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-bui-thi-ngo.jpg" alt="Giáo viên Bùi Thị Ngọ" loading="lazy"></div>
+        <div class="t-body">
+          <h4>Bùi Thị Ngọ</h4>
+          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div>
+          <ul>
+            <li>Nghiên cứu sinh Thạc sĩ, <b>Đại học Sư phạm Bắc Kinh (Top 1 Sư phạm Trung Quốc)</b> – học bổng Chính phủ Trung Quốc (CSC)</li>
+            <li>Tốt nghiệp Xuất sắc ngành Ngôn ngữ Trung Quốc, Đại học Mở Hà Nội</li>
+            <li>Giải Nhất Hùng biện tiếng Hán do Hiệp hội Thương mại Đài Loan tổ chức</li>
+            <li>Giải Nhất Tranh biện tiếng Hán và giải Nhất Lồng tiếng (2 năm liên tiếp), Khoa tiếng Trung – ĐH Mở Hà Nội</li>
+            <li>Giải Nhất Nghiên cứu khoa học cấp Trường; giải Ba cuộc thi Nhịp cầu Hán ngữ do Viện Khổng Tử tổ chức</li>
+          </ul>
+        </div>
+      </article>
+      <article class="teacher reveal">
+        <div class="avatar ph" data-label="images/gv-huang-xi.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-huang-xi.jpg" alt="Giáo viên Huang Xi" loading="lazy"></div>
+        <div class="t-body">
+          <h4>Huang Xi</h4>
+          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip">Chứng chỉ CATTI</span><span class="chip g">Giảng dạy online & offline</span></div>
+          <ul>
+            <li>Thạc sĩ Giáo dục Hán ngữ Quốc tế, Đại học Sư phạm Thủ đô Bắc Kinh</li>
+            <li>Học bổng thành phố Bắc Kinh năm 2024</li>
+            <li>Giải Ba cuộc thi Kỹ năng giảng dạy tiếng Trung, Viện Văn hóa Quốc tế – ĐH Sư phạm Thủ đô Bắc Kinh</li>
+            <li>Chứng chỉ phiên dịch Trung – Việt (CATTI); từng phiên dịch cho nhiều công ty Trung Quốc</li>
+            <li>Nhiều năm kinh nghiệm giảng dạy tiếng Trung online và offline các cấp</li>
+          </ul>
+        </div>
+      </article>
+      <article class="teacher reveal">
+        <div class="avatar ph" data-label="images/gv-vy-thi-huyen-trang.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-vy-thi-huyen-trang.jpg" alt="Giáo viên Vy Thị Huyền Trang" loading="lazy"></div>
+        <div class="t-body">
+          <h4>Vy Thị Huyền Trang</h4>
+          <div class="chips"><span class="chip g">6 năm kinh nghiệm</span></div>
+          <ul>
+            <li>Cử nhân ngành Sư phạm Tiếng Trung Quốc</li>
+            <li>Giáo viên tiếng Trung tại trường THPT Na Dương (Lạng Sơn)</li>
+            <li>6 năm giảng dạy tiếng Trung tại trường học và trung tâm</li>
+            <li>Phát âm chuẩn, giảng dạy tận tâm, đồng hành cùng học viên suốt quá trình học</li>
+          </ul>
+        </div>
+      </article>
+      <article class="teacher reveal">
+        <div class="avatar ph" data-label="images/gv-nguyen-vo-huy-vu.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-nguyen-vo-huy-vu.jpg" alt="Giáo viên Nguyễn Võ Huy Vũ" loading="lazy"></div>
+        <div class="t-body">
+          <h4>Nguyễn Võ Huy Vũ</h4>
+          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div>
+          <ul>
+            <li>Thạc sĩ Giáo dục Hán ngữ Quốc tế, Đại học Ngoại ngữ Thiên Tân (Trung Quốc), GPA 4.29/4.5</li>
+            <li>Học bổng toàn phần Chính phủ Trung Quốc</li>
+            <li>Cử nhân loại Giỏi, Đại học Ngoại ngữ – Đại học Đà Nẵng</li>
+            <li>Giải Ba Nghiên cứu khoa học sinh viên</li>
+            <li>Giải Khuyến khích hội thảo học thuật “Di sản văn hóa phi vật thể Trung Quốc trong thời đại mới và truyền thông quốc tế”</li>
+          </ul>
+        </div>
+      </article>
+      <article class="teacher reveal">
+        <div class="avatar ph" data-label="images/gv-pham-anh-duc.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-pham-anh-duc.jpg" alt="Giáo viên Phạm Anh Đức" loading="lazy"></div>
+        <div class="t-body">
+          <h4>Phạm Anh Đức</h4>
+          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div>
+          <ul>
+            <li>Cử nhân loại Giỏi ngành Ngôn ngữ Trung Quốc, Đại học Mở Hà Nội</li>
+            <li>Top 10 sinh viên xuất sắc Khoa tiếng Trung Quốc; 4 năm liên tiếp nhận học bổng khuyến khích học tập</li>
+            <li>3 năm kinh nghiệm phiên dịch cho doanh nghiệp Trung Quốc</li>
+            <li>Đang tham gia bồi dưỡng 1 năm tại trường Sư phạm Công trình Cáp Nhĩ Tân</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ================= CẢM NHẬN (thay bằng cảm nhận thật của học viên) ================= -->
+<!-- ===== CẢM NHẬN: tạm ẩn, sẽ bật lại khi có cảm nhận thật của học viên =====
+<!-- ================= CẢM NHẬN (thay bằng cảm nhận thật của học viên) ================= --
 <section>
   <div class="container">
     <div class="center reveal">
@@ -655,6 +813,8 @@
   </div>
 </section>
 
+===== hết phần cảm nhận ===== -->
+
 <!-- ================= ĐĂNG KÝ & LIÊN HỆ (sửa thông tin liên hệ) ================= -->
 <section id="lien-he">
   <div class="container">
@@ -663,14 +823,14 @@
         <span class="eyebrow">Liên hệ</span>
         <h2>Bắt đầu hành trình<br>tiếng Trung hôm nay</h2>
         <p>Để lại thông tin, Hán Ngữ Viki sẽ tư vấn lộ trình và xếp lịch học thử miễn phí cho bạn.</p>
-        <div class="ci"><div class="ic">📍</div><div><b>Địa chỉ</b><span>[Số nhà, đường, phường, quận, TP.HCM]</span></div></div>
-        <div class="ci"><div class="ic">📞</div><div><b>Hotline / Zalo</b><a href="tel:0900000000">0900 000 000</a></div></div>
+        <div class="ci"><div class="ic">📍</div><div><b>Địa chỉ</b><span>Thư viện Diệp Tam Thảo, Đội 7 – An Động,<br>Xã Tân Chí, TP. Bắc Ninh</span></div></div>
+        <div class="ci"><div class="ic">📞</div><div><b>Hotline / Zalo</b><a href="tel:0327725008">0327 725 008</a></div></div>
         <div class="ci"><div class="ic">✉️</div><div><b>Email</b><a href="mailto:hannguviki@gmail.com">hannguviki@gmail.com</a></div></div>
-        <div class="ci"><div class="ic">🕘</div><div><b>Giờ làm việc</b><span>Thứ 2 – Chủ nhật: 8:00 – 21:00</span></div></div>
+        <div class="ci"><div class="ic">🕘</div><div><b>Giờ làm việc</b><span>8:00 – 22:30</span></div></div>
         <div class="socials">
-          <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://zalo.me/0900000000" target="_blank" rel="noopener">Zalo</a>
-          <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://maps.app.goo.gl/SP7H8MBpsS3n6TPk7" target="_blank" rel="noopener">📍 Chỉ đường</a>
+          <a href="https://www.facebook.com/profile.php?id=61594837922793" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://zalo.me/0327725008" target="_blank" rel="noopener">Zalo</a>
         </div>
       </div>
       <form id="form">
@@ -683,23 +843,21 @@
         <div class="row">
           <div class="field"><label for="course">Khóa học quan tâm</label>
             <select id="course">
-              <option>Tiếng Trung Thiếu Nhi</option><option>Tiếng Trung Thiếu Niên (YCT)</option>
-              <option>Giao Tiếp Cơ Bản</option><option>Tiếng Trung Công Sở</option>
-              <option>Luyện Thi HSK 1–3</option><option>Luyện Thi HSK 4–6</option><option>Chưa biết, cần tư vấn</option>
+              <option>HSK 1</option><option>HSK 2</option><option>HSK 3</option><option>Chưa biết, cần kiểm tra trình độ</option>
             </select>
           </div>
           <div class="field"><label for="time">Thời gian học mong muốn</label>
             <select id="time"><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option><option>Cuối tuần</option></select>
           </div>
         </div>
-        <div class="field"><label for="note">Ghi chú</label><textarea id="note" rows="3" placeholder="Ví dụ: đăng ký cho con 8 tuổi, chưa biết tiếng Trung…"></textarea></div>
+        <div class="field"><label for="note">Ghi chú</label><textarea id="note" rows="3" placeholder="Ví dụ: học sinh lớp 9, đã tự học một ít pinyin…"></textarea></div>
         <button class="btn btn-gold" type="submit">Gửi đăng ký →</button>
         <div class="ok" id="ok">Cảm ơn bạn! Ứng dụng email đã được mở với nội dung đăng ký — bạn chỉ cần bấm Gửi. Hoặc gọi ngay hotline để được tư vấn nhanh nhất.</div>
       </form>
     </div>
     <!-- Bản đồ: thay chữ sau "q=" bằng địa chỉ thật của trung tâm -->
     <div class="map reveal">
-      <iframe src="https://www.google.com/maps?q=Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh&output=embed" loading="lazy" title="Bản đồ Hán Ngữ Viki"></iframe>
+      <iframe src="https://www.google.com/maps?q=Th%C6%B0+vi%E1%BB%87n+Di%E1%BB%87p+Tam+Th%E1%BA%A3o%2C+An+%C4%90%E1%BB%99ng%2C+T%C3%A2n+Ch%C3%AD%2C+B%E1%BA%AFc+Ninh&output=embed" loading="lazy" title="Bản đồ Hán Ngữ Viki"></iframe>
     </div>
   </div>
 </section>
@@ -712,15 +870,15 @@
       <div>
         <img src="logo.png" alt="Hán Ngữ Viki">
         <p class="slogan">Vững nền tri thức – Mở lối tương lai</p>
-        <p style="margin-top:10px;font-size:.92rem">Trung tâm tiếng Trung Hán Ngữ Viki – khóa học thiếu nhi, giao tiếp và luyện thi HSK.</p>
+        <p style="margin-top:10px;font-size:.92rem">Trung tâm tiếng Trung Hán Ngữ Viki tại Tân Chí, Bắc Ninh – lộ trình HSK 1 → HSK 3 cho học sinh, sinh viên và người đi làm.</p>
       </div>
       <div>
         <h5>Khóa học</h5>
-        <ul><li><a href="#khoa-hoc">Tiếng Trung thiếu nhi</a></li><li><a href="#khoa-hoc">Giao tiếp cơ bản</a></li><li><a href="#khoa-hoc">Tiếng Trung công sở</a></li><li><a href="#khoa-hoc">Luyện thi HSK</a></li></ul>
+        <ul><li><a href="#khoa-hoc">HSK 1 – Nền móng vững chắc</a></li><li><a href="#khoa-hoc">HSK 2 – Mở rộng giao tiếp</a></li><li><a href="#khoa-hoc">HSK 3 – Tự tin sử dụng</a></li></ul>
       </div>
       <div>
         <h5>Liên hệ</h5>
-        <ul><li>📞 0900 000 000</li><li>✉️ hannguviki@gmail.com</li><li>📍 TP. Hồ Chí Minh</li></ul>
+        <ul><li>📞 0327 725 008</li><li>✉️ hannguviki@gmail.com</li><li><a href="https://maps.app.goo.gl/SP7H8MBpsS3n6TPk7" target="_blank" rel="noopener">📍 Tân Chí, TP. Bắc Ninh</a></li><li>🕘 8:00 – 22:30</li><li><a href="https://www.facebook.com/profile.php?id=61594837922793" target="_blank" rel="noopener">📘 Facebook Hán Ngữ Viki</a></li></ul>
       </div>
     </div>
     <div class="copy">© <span id="y"></span> Hán Ngữ Viki. All rights reserved.</div>
@@ -729,8 +887,8 @@
 
 <!-- Nút gọi & Zalo nổi -->
 <div class="floating">
-  <a class="f-zalo" href="https://zalo.me/0900000000" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
-  <a class="f-call" href="tel:0900000000" aria-label="Gọi điện">📞</a>
+  <a class="f-zalo" href="https://zalo.me/0327725008" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
+  <a class="f-call" href="tel:0327725008" aria-label="Gọi điện">📞</a>
 </div>
 
 <div class="lightbox" id="lb"><button aria-label="Đóng">×</button><img alt=""></div>
@@ -751,13 +909,11 @@
   document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
   menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
 
-  // Lọc khóa học
-  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    const f=t.dataset.f;
-    document.querySelectorAll('.course').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f));
-  });
+  // Bấm "Đăng ký" ở khóa nào thì chọn sẵn khóa đó trong form
+  document.querySelectorAll('[data-course]').forEach(b=>b.addEventListener('click',()=>{
+    const sel=document.getElementById('course');
+    [...sel.options].forEach(o=>{if(o.text===b.dataset.course)sel.value=o.value});
+  }));
 
   // Xem ảnh phóng to
   const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
