@@ -206,6 +206,20 @@
   .price{font-weight:800;color:var(--red);font-size:1.02rem}
   .price small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
   .course-foot .btn{padding:11px 18px;font-size:.9rem}
+  .pricebox{margin-top:18px;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#fff6e6,#fffaf1);border:1.5px dashed #e8c37a;position:relative}
+  .pb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .pb-tag{font-size:.76rem;font-weight:700;color:#8a5d12;text-transform:uppercase;letter-spacing:.04em}
+  .pb-off{background:var(--red);color:#fff;font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:999px}
+  .pb-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+  .pb-main b{font-size:1.75rem;color:var(--red);font-weight:800;letter-spacing:-.01em}
+  .pb-main s{color:var(--muted);font-size:1rem}
+  .pb-sub{font-size:.86rem;color:var(--green-900);margin-top:2px}
+  .pb-sub b{color:var(--green-700)}
+  .pb-book{font-size:.82rem;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid #f0dcb0}
+  .price-note{font-size:.8rem;color:var(--muted)}
+  .promo{background:linear-gradient(90deg,var(--red),#d8673f);color:#fff;text-align:center;font-size:.92rem;font-weight:500;padding:9px 16px}
+  .promo b{color:#ffe7a8}
+  .promo a{text-decoration:underline;font-weight:700;margin-left:6px}
   .total{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;background:linear-gradient(135deg,var(--gold-soft),#fff8ea);border:1px solid #f0dcb0;border-radius:20px;padding:18px 24px;color:var(--green-900);font-weight:500;text-align:center}
   .total b{color:var(--red);font-size:1.05rem}
 
@@ -247,21 +261,35 @@
 
   /* ================= GIÁO VIÊN ================= */
   .online-note{display:flex;justify-content:center;margin:22px 0 0}
-  .online-note span{display:inline-flex;align-items:center;gap:10px;background:#eef6ff;border:1px solid #cfe3fb;color:#1b4f8a;padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:500}
-  .teachers{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:36px}
-  .teacher{flex:0 1 calc((100% - 48px)/3);min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
-  .teacher:hover{transform:translateY(-5px);box-shadow:var(--shadow);background:#fff}
-  .teacher .avatar{position:relative;height:320px;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
-  .teacher .avatar img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
-  .tag-online{position:absolute;top:14px;left:14px;z-index:2;background:#1b6fd1;color:#fff;font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(27,111,209,.7);letter-spacing:.02em}
-  .t-body h4{color:var(--green-900);font-size:1.25rem;margin-bottom:10px}
-  .t-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .online-note span{display:inline-block;text-align:center;line-height:1.5;background:#eef6ff;border:1px solid #cfe3fb;color:#1b4f8a;padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:500}
+  .t-row{display:flex;justify-content:center;align-items:flex-end;gap:28px;margin:44px 0 30px;padding:6px 4px 10px}
+  .t-pick{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;font:inherit;color:var(--muted);transition:.3s;flex:none}
+  .t-pick .ring{width:128px;height:128px;border-radius:50%;padding:5px;background:#fff;box-shadow:0 14px 30px -14px rgba(10,69,55,.35);transition:.35s;position:relative}
+  .t-pick img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;background:#e8f5ee;display:block;filter:saturate(.9);transition:.35s}
+  .t-pick span{font-size:.9rem;font-weight:600;transition:.3s;white-space:nowrap}
+  .t-pick:hover .ring{transform:translateY(-4px)}
+  .t-pick.active .ring{width:176px;height:176px;background:linear-gradient(135deg,var(--green-500),var(--gold-2));padding:5px}
+  .t-pick.active img{filter:none;border:4px solid #fff}
+  .t-pick.active span{color:var(--green-900);font-size:1rem}
+  .t-pick:focus-visible .ring{outline:3px solid var(--gold);outline-offset:3px}
+  .t-stage{position:relative;max-width:900px;margin:0 auto}
+  .t-panel{display:none;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:34px 40px 30px;animation:tfade .45s ease}
+  .t-panel.active{display:block}
+  @keyframes tfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .t-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px}
+  .t-head h3{font-family:"Playfair Display",serif;font-size:1.9rem;color:var(--green-900);line-height:1.2;margin-right:4px}
+  .tag-online{background:#1b6fd1;color:#fff;font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(27,111,209,.7)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold-soft);color:#8a5d12;border:1px solid #f0dcb0}
   .chip.g{background:#e3f6ec;color:var(--green-800);border-color:var(--green-200)}
-  .t-body ul{list-style:none;display:grid;gap:8px}
-  .t-body li{font-size:.88rem;color:var(--ink);line-height:1.45;padding-left:20px;position:relative}
-  .t-body li::before{content:"✦";position:absolute;left:0;top:0;color:var(--gold);font-size:.8rem}
+  .t-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+  .t-cols h5{color:var(--red);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 10px}
+  .t-cols ul{list-style:none;display:grid;gap:9px}
+  .t-cols li{font-size:.95rem;line-height:1.5;padding-left:20px;position:relative}
+  .t-cols li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--green-500)}
+  .t-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);cursor:pointer;font-size:1.4rem;color:var(--green-800);display:grid;place-items:center;transition:.2s;z-index:2}
+  .t-nav:hover{background:var(--green-700);color:#fff}
+  .t-prev{left:-74px}.t-next{right:-74px}
 
   /* ================= CẢM NHẬN ================= */
   .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
@@ -337,7 +365,8 @@
     .hero-visual{max-width:440px;margin:10px auto 0}
     .ladder{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
     .reviews{grid-template-columns:1fr 1fr}
-    .teacher{flex-basis:calc((100% - 24px)/2)}
+    .t-prev{left:-14px}.t-next{right:-14px}
+    .t-nav{width:44px;height:44px;top:auto;bottom:-22px;transform:none}
     .steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps::before{display:none}
     .stats-grid{grid-template-columns:1fr 1fr;row-gap:24px}
     .stat:nth-child(2){border-right:0}
@@ -352,7 +381,15 @@
     .brand img{height:44px}
     .contact-info,form{padding:30px 22px}
     .foot{grid-template-columns:1fr}
-    .teacher{flex-basis:100%;min-width:0}
+    .t-row{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:32px -16px 22px;padding:6px 16px 12px;scrollbar-width:none}
+    .t-row::-webkit-scrollbar{display:none}
+    .t-pick{scroll-snap-align:center}
+    .t-pick .ring{width:84px;height:84px}
+    .t-pick.active .ring{width:112px;height:112px}
+    .t-pick span{font-size:.8rem}
+    .t-panel{padding:26px 20px 34px}
+    .t-head h3{font-size:1.5rem}
+    .t-cols{grid-template-columns:1fr}
     .hz1{left:-6px}.hz2{right:-6px}
   }
 </style>
@@ -464,6 +501,9 @@
   </svg>
 </div>
 
+<!-- ================= BĂNG ƯU ĐÃI ================= -->
+<div class="promo">🎉 <b>Ưu đãi khai trương</b>: học phí chỉ <b>100.000đ/buổi</b> (giá gốc 120.000đ) – giảm đến <b>800.000đ</b>/khóa <a href="#khoa-hoc">Xem học phí</a></div>
+
 <!-- ================= HEADER ================= -->
 <header>
   <div class="container nav">
@@ -500,6 +540,7 @@
         <span class="badge"><i>✓</i> Lớp 12–15 học viên</span>
         <span class="badge"><i>✓</i> Giáo trình New HSK chuẩn 3.0</span>
         <span class="badge"><i>✓</i> Kiểm tra trình độ miễn phí</span>
+        <span class="badge" style="background:#fff3e0;border-color:#f0dcb0;color:#8a5d12"><i style="color:var(--red)">%</i> Ưu đãi khai trương – chỉ 100.000đ/buổi</span>
       </div>
     </div>
     <div class="hero-visual reveal">
@@ -588,8 +629,14 @@
                 <li><b>Về đích<em>Buổi 30</em></b>Kiểm tra cuối khóa</li>
             </ul>
           </details>
+          <div class="pricebox">
+            <div class="pb-top"><span class="pb-tag">🎉 Ưu đãi khai trương</span><span class="pb-off">Giảm 600K</span></div>
+            <div class="pb-main"><b>3.000.000đ</b><s>3.600.000đ</s></div>
+            <div class="pb-sub">Chỉ <b>100.000đ/buổi</b> thay vì 120.000đ/buổi</div>
+            <div class="pb-book">📚 Học phí <b>chưa bao gồm giáo trình</b> · Combo giáo trình: 325.000đ</div>
+          </div>
           <div class="course-foot">
-            <span class="price">Học phí: Liên hệ<small>Tư vấn & kiểm tra trình độ miễn phí</small></span>
+            <span class="price-note">Tư vấn & kiểm tra trình độ miễn phí</span>
             <a href="#lien-he" class="btn btn-gold" data-course="HSK 1">Đăng ký</a>
           </div>
         </div>
@@ -625,8 +672,14 @@
                 <li><b>Về đích<em>Buổi 28</em></b>Kiểm tra đầu ra 4 kỹ năng theo dạng đề HSK 2</li>
             </ul>
           </details>
+          <div class="pricebox">
+            <div class="pb-top"><span class="pb-tag">🎉 Ưu đãi khai trương</span><span class="pb-off">Giảm 560K</span></div>
+            <div class="pb-main"><b>2.800.000đ</b><s>3.360.000đ</s></div>
+            <div class="pb-sub">Chỉ <b>100.000đ/buổi</b> thay vì 120.000đ/buổi</div>
+            <div class="pb-book">📚 Học phí <b>chưa bao gồm giáo trình</b> · Combo giáo trình: 325.000đ</div>
+          </div>
           <div class="course-foot">
-            <span class="price">Học phí: Liên hệ<small>Tư vấn & kiểm tra trình độ miễn phí</small></span>
+            <span class="price-note">Tư vấn & kiểm tra trình độ miễn phí</span>
             <a href="#lien-he" class="btn btn-gold" data-course="HSK 2">Đăng ký</a>
           </div>
         </div>
@@ -665,8 +718,14 @@
                 <li><b>Về đích<em>Buổi 40</em></b>Kiểm tra 4 kỹ năng (90 phút), chữa đề và tư vấn hướng học tiếp</li>
             </ul>
           </details>
+          <div class="pricebox">
+            <div class="pb-top"><span class="pb-tag">🎉 Ưu đãi khai trương</span><span class="pb-off">Giảm 800K</span></div>
+            <div class="pb-main"><b>4.000.000đ</b><s>4.800.000đ</s></div>
+            <div class="pb-sub">Chỉ <b>100.000đ/buổi</b> thay vì 120.000đ/buổi</div>
+            <div class="pb-book">📚 Học phí <b>chưa bao gồm giáo trình</b> · Combo giáo trình: 325.000đ</div>
+          </div>
           <div class="course-foot">
-            <span class="price">Học phí: Liên hệ<small>Tư vấn & kiểm tra trình độ miễn phí</small></span>
+            <span class="price-note">Tư vấn & kiểm tra trình độ miễn phí</span>
             <a href="#lien-he" class="btn btn-gold" data-course="HSK 3">Đăng ký</a>
           </div>
         </div>
@@ -674,6 +733,7 @@
     </div>
     <div class="total reveal">
       <span>Trọn lộ trình HSK 1 → 3: <b>98 buổi</b></span>
+      <span>Học phí ưu đãi cả 3 khóa: <b>9.500.000đ</b> <s style="opacity:.6">11.400.000đ</s> <small>(chưa gồm giáo trình)</small></span>
       <span>Khoảng <b>8 tháng</b> với lịch 3 buổi/tuần</span>
       <span>Đầu ra: <b>~1.100 từ vựng</b>, đủ năng lực thi HSK 3</span>
     </div>
@@ -724,75 +784,96 @@
       <p class="lead">Thạc sĩ, cử nhân chuyên ngành tiếng Trung, nhiều thầy cô từng học tập tại Trung Quốc và đạt HSK 6 – HSKK Cao cấp.</p>
     </div>
     <div class="online-note reveal"><span>💻 Các giáo viên dưới đây phụ trách <b>lớp học online</b> của Hán Ngữ Viki</span></div>
-    <div class="teachers">
-      <article class="teacher reveal">
-        <div class="avatar ph" data-label="images/gv-bui-thi-ngo.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-bui-thi-ngo.jpg" alt="Giáo viên Bùi Thị Ngọ" loading="lazy"></div>
-        <div class="t-body">
-          <h4>Bùi Thị Ngọ</h4>
-          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div>
-          <ul>
-            <li>Nghiên cứu sinh Thạc sĩ, <b>Đại học Sư phạm Bắc Kinh (Top 1 Sư phạm Trung Quốc)</b> – học bổng Chính phủ Trung Quốc (CSC)</li>
+    <div class="t-row reveal" role="tablist">
+      <button class="t-pick active" data-i="0" aria-label="Xem thông tin Bùi Thị Ngọ"><div class="ring"><img src="images/gv-bui-thi-ngo.jpg" alt="Giáo viên Bùi Thị Ngọ" loading="lazy"></div><span>Bùi Thị Ngọ</span></button>
+      <button class="t-pick" data-i="1" aria-label="Xem thông tin Huang Xi"><div class="ring"><img src="images/gv-huang-xi.jpg" alt="Giáo viên Huang Xi" loading="lazy"></div><span>Huang Xi</span></button>
+      <button class="t-pick" data-i="2" aria-label="Xem thông tin Vy Thị Huyền Trang"><div class="ring"><img src="images/gv-vy-thi-huyen-trang.jpg" alt="Giáo viên Vy Thị Huyền Trang" loading="lazy"></div><span>Vy Thị Huyền Trang</span></button>
+      <button class="t-pick" data-i="3" aria-label="Xem thông tin Nguyễn Võ Huy Vũ"><div class="ring"><img src="images/gv-nguyen-vo-huy-vu.jpg" alt="Giáo viên Nguyễn Võ Huy Vũ" loading="lazy"></div><span>Nguyễn Võ Huy Vũ</span></button>
+      <button class="t-pick" data-i="4" aria-label="Xem thông tin Phạm Anh Đức"><div class="ring"><img src="images/gv-pham-anh-duc.jpg" alt="Giáo viên Phạm Anh Đức" loading="lazy"></div><span>Phạm Anh Đức</span></button>
+    </div>
+    <div class="t-stage reveal">
+      <button class="t-nav t-prev" aria-label="Giáo viên trước">‹</button>
+      <article class="t-panel active" data-i="0">
+        <div class="t-head"><h3>Bùi Thị Ngọ</h3><span class="tag-online">💻 Lớp online</span><div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div></div>
+        <div class="t-cols">
+          <div><h5>Trình độ</h5><ul>
+            <li>Nghiên cứu sinh Thạc sĩ, <b>Đại học Sư phạm Bắc Kinh (Top 1 Sư phạm Trung Quốc)</b></li>
+            <li>Học bổng Chính phủ Trung Quốc (CSC) hệ Thạc sĩ</li>
             <li>Tốt nghiệp Xuất sắc ngành Ngôn ngữ Trung Quốc, Đại học Mở Hà Nội</li>
-            <li>Giải Nhất Hùng biện tiếng Hán do Hiệp hội Thương mại Đài Loan tổ chức</li>
-            <li>Giải Nhất Tranh biện tiếng Hán và giải Nhất Lồng tiếng (2 năm liên tiếp), Khoa tiếng Trung – ĐH Mở Hà Nội</li>
-            <li>Giải Nhất Nghiên cứu khoa học cấp Trường; giải Ba cuộc thi Nhịp cầu Hán ngữ do Viện Khổng Tử tổ chức</li>
-          </ul>
+            <li>Chứng chỉ HSK 6 – HSKK Cao cấp</li>
+          </ul></div>
+          <div><h5>Kinh nghiệm & thành tích</h5><ul>
+            <li>4 năm kinh nghiệm giảng dạy tiếng Trung</li>
+            <li>Giải Nhất cuộc thi Hùng biện tiếng Hán do Hiệp hội Thương mại Đài Loan tổ chức</li>
+            <li>Giải Nhất Tranh biện tiếng Hán và giải Nhất Lồng tiếng (2 năm liên tiếp), Khoa tiếng Trung Quốc – ĐH Mở Hà Nội</li>
+            <li>Giải Nhất Nghiên cứu khoa học cấp Trường</li>
+            <li>Giải Ba cuộc thi Nhịp cầu Hán ngữ do Viện Khổng Tử tổ chức</li>
+          </ul></div>
         </div>
       </article>
-      <article class="teacher reveal">
-        <div class="avatar ph" data-label="images/gv-huang-xi.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-huang-xi.jpg" alt="Giáo viên Huang Xi" loading="lazy"></div>
-        <div class="t-body">
-          <h4>Huang Xi</h4>
-          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip">Chứng chỉ CATTI</span><span class="chip g">Giảng dạy online & offline</span></div>
-          <ul>
+      <article class="t-panel" data-i="1">
+        <div class="t-head"><h3>Huang Xi</h3><span class="tag-online">💻 Lớp online</span><div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip">CATTI</span><span class="chip g">Online & offline</span></div></div>
+        <div class="t-cols">
+          <div><h5>Trình độ</h5><ul>
             <li>Thạc sĩ Giáo dục Hán ngữ Quốc tế, Đại học Sư phạm Thủ đô Bắc Kinh</li>
             <li>Học bổng thành phố Bắc Kinh năm 2024</li>
-            <li>Giải Ba cuộc thi Kỹ năng giảng dạy tiếng Trung, Viện Văn hóa Quốc tế – ĐH Sư phạm Thủ đô Bắc Kinh</li>
-            <li>Chứng chỉ phiên dịch Trung – Việt (CATTI); từng phiên dịch cho nhiều công ty Trung Quốc</li>
+            <li>Chứng chỉ HSK 6 – HSKK Cao cấp</li>
+            <li>Chứng chỉ phiên dịch Trung – Việt (CATTI)</li>
+          </ul></div>
+          <div><h5>Kinh nghiệm & thành tích</h5><ul>
             <li>Nhiều năm kinh nghiệm giảng dạy tiếng Trung online và offline các cấp</li>
-          </ul>
+            <li>Giải Ba cuộc thi Kỹ năng giảng dạy tiếng Trung do Viện Văn hóa Quốc tế, ĐH Sư phạm Thủ đô Bắc Kinh tổ chức</li>
+            <li>Từng đảm nhận vị trí phiên dịch cho nhiều công ty Trung Quốc</li>
+          </ul></div>
         </div>
       </article>
-      <article class="teacher reveal">
-        <div class="avatar ph" data-label="images/gv-vy-thi-huyen-trang.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-vy-thi-huyen-trang.jpg" alt="Giáo viên Vy Thị Huyền Trang" loading="lazy"></div>
-        <div class="t-body">
-          <h4>Vy Thị Huyền Trang</h4>
-          <div class="chips"><span class="chip g">6 năm kinh nghiệm</span></div>
-          <ul>
+      <article class="t-panel" data-i="2">
+        <div class="t-head"><h3>Vy Thị Huyền Trang</h3><span class="tag-online">💻 Lớp online</span><div class="chips"><span class="chip g">6 năm kinh nghiệm</span></div></div>
+        <div class="t-cols">
+          <div><h5>Trình độ</h5><ul>
             <li>Cử nhân ngành Sư phạm Tiếng Trung Quốc</li>
-            <li>Giáo viên tiếng Trung tại trường THPT Na Dương (Lạng Sơn)</li>
-            <li>6 năm giảng dạy tiếng Trung tại trường học và trung tâm</li>
-            <li>Phát âm chuẩn, giảng dạy tận tâm, đồng hành cùng học viên suốt quá trình học</li>
-          </ul>
+            <li>Hiện là giáo viên tiếng Trung tại trường THPT Na Dương (Lạng Sơn)</li>
+          </ul></div>
+          <div><h5>Kinh nghiệm & thành tích</h5><ul>
+            <li>6 năm kinh nghiệm giảng dạy tiếng Trung tại trường học và trung tâm</li>
+            <li>Phát âm chuẩn, giảng dạy tận tâm</li>
+            <li>Luôn đồng hành cùng học viên trong suốt quá trình học</li>
+          </ul></div>
         </div>
       </article>
-      <article class="teacher reveal">
-        <div class="avatar ph" data-label="images/gv-nguyen-vo-huy-vu.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-nguyen-vo-huy-vu.jpg" alt="Giáo viên Nguyễn Võ Huy Vũ" loading="lazy"></div>
-        <div class="t-body">
-          <h4>Nguyễn Võ Huy Vũ</h4>
-          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div>
-          <ul>
+      <article class="t-panel" data-i="3">
+        <div class="t-head"><h3>Nguyễn Võ Huy Vũ</h3><span class="tag-online">💻 Lớp online</span><div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div></div>
+        <div class="t-cols">
+          <div><h5>Trình độ</h5><ul>
             <li>Thạc sĩ Giáo dục Hán ngữ Quốc tế, Đại học Ngoại ngữ Thiên Tân (Trung Quốc), GPA 4.29/4.5</li>
             <li>Học bổng toàn phần Chính phủ Trung Quốc</li>
             <li>Cử nhân loại Giỏi, Đại học Ngoại ngữ – Đại học Đà Nẵng</li>
+            <li>Chứng chỉ HSK 6 – HSKK Cao cấp</li>
+          </ul></div>
+          <div><h5>Kinh nghiệm & thành tích</h5><ul>
+            <li>4 năm kinh nghiệm giảng dạy tiếng Trung</li>
             <li>Giải Ba Nghiên cứu khoa học sinh viên</li>
             <li>Giải Khuyến khích hội thảo học thuật “Di sản văn hóa phi vật thể Trung Quốc trong thời đại mới và truyền thông quốc tế”</li>
-          </ul>
+          </ul></div>
         </div>
       </article>
-      <article class="teacher reveal">
-        <div class="avatar ph" data-label="images/gv-pham-anh-duc.jpg"><span class="tag-online">💻 Lớp online</span><img src="images/gv-pham-anh-duc.jpg" alt="Giáo viên Phạm Anh Đức" loading="lazy"></div>
-        <div class="t-body">
-          <h4>Phạm Anh Đức</h4>
-          <div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div>
-          <ul>
-            <li>Cử nhân loại Giỏi ngành Ngôn ngữ Trung Quốc, Đại học Mở Hà Nội</li>
-            <li>Top 10 sinh viên xuất sắc Khoa tiếng Trung Quốc; 4 năm liên tiếp nhận học bổng khuyến khích học tập</li>
-            <li>3 năm kinh nghiệm phiên dịch cho doanh nghiệp Trung Quốc</li>
+      <article class="t-panel" data-i="4">
+        <div class="t-head"><h3>Phạm Anh Đức</h3><span class="tag-online">💻 Lớp online</span><div class="chips"><span class="chip">HSK 6 · HSKK Cao cấp</span><span class="chip g">4 năm kinh nghiệm</span></div></div>
+        <div class="t-cols">
+          <div><h5>Trình độ</h5><ul>
+            <li>Cử nhân loại Giỏi chuyên ngành Ngôn ngữ Trung Quốc, Đại học Mở Hà Nội</li>
+            <li>Chứng chỉ HSK 6 – HSKK Cao cấp</li>
             <li>Đang tham gia bồi dưỡng 1 năm tại trường Sư phạm Công trình Cáp Nhĩ Tân</li>
-          </ul>
+          </ul></div>
+          <div><h5>Kinh nghiệm & thành tích</h5><ul>
+            <li>4 năm kinh nghiệm giảng dạy tiếng Trung</li>
+            <li>3 năm kinh nghiệm phiên dịch cho doanh nghiệp Trung Quốc</li>
+            <li>Top 10 sinh viên xuất sắc, Khoa tiếng Trung Quốc – ĐH Mở Hà Nội</li>
+            <li>4 năm liên tiếp nhận học bổng khuyến khích học tập</li>
+          </ul></div>
         </div>
       </article>
+      <button class="t-nav t-next" aria-label="Giáo viên sau">›</button>
     </div>
   </div>
 </section>
@@ -914,6 +995,19 @@
     const sel=document.getElementById('course');
     [...sel.options].forEach(o=>{if(o.text===b.dataset.course)sel.value=o.value});
   }));
+
+  // Giáo viên: chọn ảnh tròn để xem thông tin
+  (function(){
+    const picks=[...document.querySelectorAll('.t-pick')],panels=[...document.querySelectorAll('.t-panel')];
+    let cur=0;
+    const show=i=>{cur=(i+picks.length)%picks.length;
+      picks.forEach((p,k)=>p.classList.toggle('active',k===cur));
+      panels.forEach((p,k)=>p.classList.toggle('active',k===cur));
+      picks[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});};
+    picks.forEach((p,k)=>p.addEventListener('click',()=>show(k)));
+    document.querySelector('.t-prev').onclick=()=>show(cur-1);
+    document.querySelector('.t-next').onclick=()=>show(cur+1);
+  })();
 
   // Xem ảnh phóng to
   const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
